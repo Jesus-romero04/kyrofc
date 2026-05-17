@@ -1,0 +1,625 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Gökyüzü - Gün/Gece döngüsü */
+.sky {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(to bottom,
+            #87CEEB 0%,
+            #FFB6D9 50%,
+            #FFA5CC 70%,
+            #FFD4E5 100%);
+    position: absolute;
+    animation: skyChange 40s ease-in-out infinite;
+}
+
+@keyframes skyChange {
+
+    0%,
+    100% {
+        background: linear-gradient(to bottom,
+                #87CEEB 0%,
+                #FFB6D9 50%,
+                #FFA5CC 70%,
+                #FFD4E5 100%);
+    }
+
+    50% {
+        background: linear-gradient(to bottom,
+                #1e3a8a 0%,
+                #4c1d95 50%,
+                #831843 70%,
+                #be185d 100%);
+    }
+}
+
+/* Güneş/Ay */
+.sun {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    top: 10%;
+    left: 80%;
+    background: radial-gradient(circle, #FFD700, #FFA500);
+    box-shadow: 0 0 40px #FFD700, 0 0 60px #FFA500;
+    animation: sunMove 40s ease-in-out infinite;
+}
+
+@keyframes sunMove {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+        background: radial-gradient(circle, #FFD700, #FFA500);
+        box-shadow: 0 0 40px #FFD700, 0 0 60px #FFA500;
+    }
+
+    50% {
+        transform: translateY(200px) scale(0.8);
+        background: radial-gradient(circle, #E0E0E0, #B0B0B0);
+        box-shadow: 0 0 40px #E0E0E0, 0 0 60px #B0B0B0;
+    }
+}
+
+/* Bulutlar */
+.clouds {
+    position: absolute;
+    width: 100%;
+    height: 30%;
+    top: 10%;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 100px;
+    animation: cloudFloat 60s linear infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cloud-text {
+    position: relative;
+    z-index: 2;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff69b4;
+    font-family: 'Arial', sans-serif;
+    text-shadow: 1px 1px 2px white;
+}
+
+.cloud:nth-child(1) {
+    width: 100px;
+    height: 40px;
+    top: 20%;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.cloud:nth-child(2) {
+    width: 140px;
+    height: 50px;
+    top: 40%;
+    left: -140px;
+    animation-delay: 5s;
+}
+
+.cloud:nth-child(3) {
+    width: 120px;
+    height: 45px;
+    top: 60%;
+    left: -120px;
+    animation-delay: 10s;
+}
+
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 100px;
+}
+
+.cloud::before {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 10px;
+}
+
+.cloud::after {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    right: 10px;
+}
+
+@keyframes cloudFloat {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(100vw + 200px));
+    }
+}
+
+/* Dağlar ve ağaçlar */
+.mountains {
+    position: absolute;
+    bottom: 20vh;
+    width: 100%;
+    height: 40vh;
+    background: linear-gradient(to bottom,
+            rgba(139, 69, 139, 0.6) 0%,
+            rgba(219, 112, 147, 0.4) 100%);
+    clip-path: polygon(0% 100%, 0% 60%, 10% 40%, 20% 50%, 30% 30%,
+            40% 45%, 50% 20%, 60% 40%, 70% 25%, 80% 45%,
+            90% 35%, 100% 50%, 100% 100%);
+}
+
+.trees {
+    height: 25vh;
+    width: 100%;
+    position: absolute;
+    bottom: 20vh;
+    background: linear-gradient(to bottom,
+            rgba(85, 107, 47, 0.7) 0%,
+            rgba(107, 142, 35, 0.5) 100%);
+    clip-path: polygon(0% 100%, 0% 70%, 5% 60%, 8% 70%, 12% 55%, 15% 65%,
+            20% 50%, 23% 60%, 28% 45%, 32% 55%, 38% 40%, 42% 50%,
+            48% 35%, 52% 45%, 58% 30%, 62% 40%, 68% 25%, 72% 35%,
+            78% 20%, 82% 30%, 88% 15%, 92% 25%, 96% 20%, 100% 30%, 100% 100%);
+}
+
+/* Yol */
+.track {
+    height: 20vh;
+    width: 800vw;
+    background: #696969;
+    position: absolute;
+    bottom: 0;
+    animation: carMove linear 10s infinite;
+    border-top: 4px solid #404040;
+}
+
+.track::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background: repeating-linear-gradient(to right,
+            #FFD700 0px,
+            #FFD700 40px,
+            transparent 40px,
+            transparent 80px);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Araba */
+.car {
+    height: 350px;
+    width: 480px;
+    position: absolute;
+    left: 15%;
+    bottom: 8vh;
+    animation: shake linear 0.5s infinite;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+    cursor: pointer;
+    z-index: 50;
+}
+
+/* Burbuja de Diálogo */
+.dialogue-bubble {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border: 3px solid #ff69b4;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-family: 'Comic Sans MS', 'Arial', sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff1493;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out, transform 0.3s ease-out;
+    z-index: 100;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Triángulo de la burbuja (borde rosa) */
+.dialogue-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 12px 12px 0;
+    border-style: solid;
+    border-color: #ff69b4 transparent transparent transparent;
+}
+
+/* Triángulo de la burbuja (interior blanco) */
+.dialogue-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0;
+    border-style: solid;
+    border-color: white transparent transparent transparent;
+    z-index: 1;
+}
+
+.dialogue-bubble.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+    pointer-events: none;
+}
+
+/* Araba gövdesi - Senin görselini kullan */
+.car-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('./recursos/car_body.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* Tekerlekler */
+.wheel {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    bottom: 40px;
+    animation: wheelRotation linear 0.6s infinite;
+}
+
+.wheel img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.wheel1 {
+    left: 68px;
+}
+
+.wheel2 {
+    left: 310px;
+}
+
+/* Egzoz dumanı */
+.exhaust {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+}
+
+.smoke {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(200, 200, 200, 0.5);
+    border-radius: 50%;
+    animation: smokeRise 2s ease-out infinite;
+}
+
+.smoke:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.smoke:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes smokeRise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-100px) scale(2);
+        opacity: 0;
+    }
+}
+
+/* Animasyonlar */
+@keyframes wheelRotation {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes carMove {
+    100% {
+        transform: translateX(-500vw);
+    }
+}
+
+@keyframes shake {
+    0% {
+        transform: translateY(-3px) rotate(-0.5deg);
+    }
+
+    50% {
+        transform: translateY(3px) rotate(0.5deg);
+    }
+
+    100% {
+        transform: translateY(-3px) rotate(-0.5deg);
+    }
+}
+
+/* Müzik kontrolü */
+.music-control {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 182, 217, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.music-control:hover {
+    transform: scale(1.1);
+    background: rgba(255, 182, 217, 1);
+}
+
+/* Yıldızlar (gece için) */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: starsAppear 40s ease-in-out infinite;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes starsAppear {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ===== Pantalla Final Premium ===== */
+.end-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #13000b 0%, #35051b 40%, #0d0006 100%);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2.5s cubic-bezier(0.25, 1, 0.5, 1);
+    overflow: hidden;
+}
+
+.end-screen.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Animación del fondo */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Tarjeta de Cristal Esmerilado (Glassmorphism) */
+.end-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 2px solid rgba(255, 182, 193, 0.35);
+    border-radius: 24px;
+    padding: 40px 60px;
+    width: 550px;
+    max-width: 85%;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 105, 180, 0.25);
+    transform: scale(0.9) translateY(20px);
+    transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.end-screen.visible .end-card {
+    transform: scale(1) translateY(0);
+}
+
+/* GIF de Hello Kitty */
+.end-gif {
+    max-height: 160px;
+    width: auto;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 8px 20px rgba(255, 105, 180, 0.4));
+    animation: bounce-gif 3s ease-in-out infinite;
+}
+
+@keyframes bounce-gif {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Texto principal estilo neón */
+.end-card h1 {
+    color: #ffffff;
+    font-family: 'Pacifico', cursive;
+    font-size: 2.8rem;
+    margin: 0 0 12px 0;
+    padding: 0;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.8), 0 0 18px #ff4d8d, 0 0 30px #ff4d8d;
+    line-height: 1.3;
+}
+
+/* Subtítulo */
+.end-card h2 {
+    color: #ffb6c1;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0 0 32px 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: pulse-title 2s ease-in-out infinite;
+    text-shadow: 0 0 10px rgba(255, 182, 193, 0.4);
+}
+
+@keyframes pulse-title {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.04); opacity: 1; }
+}
+
+/* Botón de Regresar */
+.btn-regresar {
+    background: linear-gradient(135deg, #ff80ab 0%, #ff4d8d 100%);
+    border: none;
+    border-radius: 50px;
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    padding: 14px 36px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255, 77, 141, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    letter-spacing: 1px;
+}
+
+.btn-regresar:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 10px 24px rgba(255, 77, 141, 0.6);
+    background: linear-gradient(135deg, #ff4d8d 0%, #d6004a 100%);
+}
+
+.btn-regresar:active {
+    transform: scale(0.96) translateY(0);
+}
+
+/* Contenedor de corazones de fondo */
+.end-hearts-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 24px;
+    color: rgba(255, 128, 171, 0.6);
+    animation: riseUp linear infinite;
+    pointer-events: none;
+    transform-origin: center;
+}
+
+@keyframes riseUp {
+    0% {
+        transform: translateY(110vh) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.3);
+        opacity: 0;
+    }
+}
+
+.cloud-kyro {
+    position: absolute;
+    left: -220px;
+    width: 200px;
+    height: 80px;
+    background: transparent;
+    /* sin fondo propio, el SVG lo maneja */
+    border-radius: 0;
+    animation: cloudFloat 60s linear infinite;
+}
+
+/* Anular el ::before y ::after en nubes Kyro */
+.cloud-kyro::before,
+.cloud-kyro::after {
+    display: none;
+}
+
+.cloud-kyro svg {
+    width: 100%;
+    height: 100%;
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" />
+  <title>Feliz Cumpleaños</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" media="only screen and (max-width: 768px)" />
+  <style>
+    .happy-birthday {
+      font-size: 44px !important;
+      color: #ffffff !important;
+      -webkit-text-stroke: 2px #ff4d8d !important;
+      text-shadow: 3px 3px 0 #cc0044, 0 8px 15px rgba(255, 77, 141, 0.6) !important;
+    }
+
+    @media only screen and (max-width: 400px) {
+      .happy-birthday {
+        font-size: 28px !important;
+      }
+    }
+
+    /* ===== OVERRIDES DE RETRATO ===== */
+    .marco:hover img {
+      transform: none !important;
+      /* Quita el zoom al pasar el mouse */
+    }
+
+    .portaretrato {
+      animation: balanceo-retrato 3s ease-in-out infinite !important;
+      transform-origin: bottom center !important;
+    }
+
+    @keyframes balanceo-retrato {
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(3deg);
+      }
+
+      75% {
+        transform: rotate(-3deg);
+      }
+    }
+
+    /* ===== GIF HELLO KITTY Y GLOBO ===== */
+    #hk-gif-container {
+      position: absolute;
+      bottom: 20px;
+      right: 5%;
+      z-index: 10000;
+      /* Encima de la oscuridad */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    #hk-gif-container.oculto {
+      opacity: 0;
+      transform: translateY(50px);
+      pointer-events: none;
+    }
+
+    #hk-gif-container.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    #hk-gif-container img {
+      width: 150px;
+      height: auto;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    }
+
+    .globo-dialogo {
+      position: relative;
+      background: #fff;
+      border: 3px solid #ff4d8d;
+      border-radius: 20px;
+      padding: 12px 20px;
+      font-family: 'Pacifico', cursive;
+      font-size: 20px;
+      color: #ff4d8d;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 15px rgba(255, 77, 141, 0.4);
+      animation: flotar-globo 2s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .globo-dialogo::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: #ff4d8d transparent transparent transparent;
+    }
+
+    .globo-dialogo::before {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 8px 8px 0;
+      border-style: solid;
+      border-color: #fff transparent transparent transparent;
+      z-index: 1;
+    }
+
+    .flechita {
+      display: inline-block;
+      background: #ff4d8d;
+      color: white;
+      text-decoration: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 34px;
+      font-size: 18px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s, background 0.2s;
+      animation: rebotar-flecha 1s infinite;
+    }
+
+    .flechita:hover {
+      transform: scale(1.15);
+      background: #cc0044;
+    }
+
+    @keyframes flotar-globo {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes rebotar-flecha {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      50% {
+        transform: translateX(5px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!--Confeti Atras-->
+  <canvas id="canvas1"></canvas>
+
+  <div class="contenedor">
+    <!-- PortaRetrato -->
+    <div class="portaretrato-torta-caja">
+
+      <!--Hello Kitty-->
+      <div class="hello-kitty-wrapper">
+        <div class="hk-globo" id="hk-globo-dialogo">¡Te comiste toda la torta! :O</div>
+        <div class="hello-kitty">
+          <div class="hk-oreja-izq">
+            <div class="hk-oreja-inner"></div>
+          </div>
+          <div class="hk-oreja-der">
+            <div class="hk-oreja-inner"></div>
+          </div>
+          <div class="hk-cabeza"></div>
+          <div class="hk-lazo">
+            <div class="hk-lazo-centro"></div>
+          </div>
+          <div class="hk-ojo-izq"></div>
+          <div class="hk-ojo-der"></div>
+          <div class="hk-nariz"></div>
+          <div class="hk-bigote hk-bigote-izq-1"></div>
+          <div class="hk-bigote hk-bigote-izq-2"></div>
+          <div class="hk-bigote hk-bigote-izq-3"></div>
+          <div class="hk-bigote hk-bigote-der-1"></div>
+          <div class="hk-bigote hk-bigote-der-2"></div>
+          <div class="hk-bigote hk-bigote-der-3"></div>
+          <div class="hk-cuerpo"></div>
+        </div>
+      </div>
+
+      <div class="portaretrato">
+        <div class="marco">
+          <img src="./recursos/kyroo.png" alt="Foto" />
+        </div>
+        <div class="soporte-marco"></div>
+      </div>
+
+      <!--Torta De Cumpleaños-->
+      <div class="torta-cumpleaños">
+        <div class="torta">
+          <div class="chocolate"></div>
+        </div>
+        <div class="vela"></div>
+        <div class="llama"></div>
+      </div>
+
+      <!--Caja De Regalo-->
+      <div class="caja-wrapper">
+        <div class="caja">
+          <div class="cinta-de-regalo">
+            <div class="cinta-de-regalo-izquierda"></div>
+            <div class="cinta-de-regalo-derecha"></div>
+            <div class="cinta-de-regalo-centro"></div>
+          </div>
+          <div class="regalos">
+            <div class="regalo-sombra"></div>
+          </div>
+          <div class="regalo"></div>
+          <div class="icono-estrella estrella1"></div>
+          <div class="icono-estrella estrella2"></div>
+          <div class="icono-estrella estrella3"></div>
+          <div class="icono-estrella estrella4"></div>
+          <div class="icono-estrella estrella5"></div>
+        </div>
+      </div>
+
+      <!--Mensaje Feliz Cumpleaños-->
+      <div class="happy-birthday">🎀 ¡Feliz Cumpleaños, Kyroo! 🎀</div>
+    </div>
+
+    <!--Mesa-->
+    <div class="soporte"></div>
+  </div>
+
+  <!-- GIF de Hello Kitty y Globo de Diálogo -->
+  <div id="hk-gif-container" class="oculto">
+    <div class="globo-dialogo">
+      ¡Ven a acompañarme Kyro!
+      <a href="kittycar.html" class="flechita">➔</a>
+    </div>
+    <img src="./recursos/hellokitty.gif" alt="Hello Kitty animada" />
+  </div>
+
+  <!-- Carta Modal -->
+  <div class="modal-carta" id="modalCarta">
+    <div class="contenido-carta">
+      <div class="carta">
+        <h2>Querida Kyro</h2>
+        <p>
+          Hoy es un día muy especial, y aunque no hemos compartido tanto tiempo, hay algo que se nota fácilmente: tienes
+          un gran corazón. 🩷 <br> <br>
+
+          Quiero desearte un cumpleaños lleno de alegría, paz y momentos que te hagan sonreír de verdad. Que cada
+          instante de hoy te recuerde lo valiosa que eres y lo mucho que mereces ser feliz. 🎂✨<br> <br>
+
+          También quiero que recuerdes que, incluso en los días difíciles, siempre hay razones para seguir adelante.
+          A veces las cosas cuestan, pero cada paso te hace más fuerte y te acerca a todo lo bonito que mereces. <br>
+          <br>
+
+          Confío en que lograrás todo lo que te propongas, porque las personas con un corazón como el tuyo siempre
+          encuentran la luz, sin importar qué tan largo sea el camino.<br> <br>
+
+          De verdad espero que hoy la pases increíble, que te rías mucho, que te consientan y que guardes muy buenos
+          recuerdos.<br> <br>
+          <br>
+          Feliz cumpleaños, Kyro 🎉
+        </p>
+        <p class="firma">Con cariño,<br />Ziku </p>
+      </div>
+    </div>
+  </div>
+
+  <!--Confeti Delante-->
+  <canvas id="canvas2"></canvas>
+
+  <!--Todo Oscuro-->
+  <audio id="soplido" src="./recursos/soplar1.mp3" preload="auto"></audio>
+  <audio id="narracion" src="./recursos/Audioziku.mp3" preload="auto"></audio>
+
+  <audio id="cancion" src="./recursos/videogames_lana.mp3" preload="auto" loop></audio>
+  <div class="overlay"></div>
+
+  <script src="Confeti.js"></script>
+  <script src="Confeti2.js"></script>
+  <script src="Sorpresa.js"></script>
+  <script src="HelloKitty.js"></script>
+</body>
+
+</html>
